@@ -190,10 +190,10 @@ export const ScheduledTaskManagerComponent: React.FC<ScheduledTaskManagerProps> 
     };
 
     // KPI Counters
-    const totalCount = tasks.length;
-    const enabledCount = tasks.filter(t => t.enabled).length;
-    const failedCount = tasks.filter(t => t.lastStatus === "failure").length;
-    const successCount = tasks.filter(t => t.lastStatus === "success").length;
+    // const totalCount = tasks.length;
+    // const enabledCount = tasks.filter(t => t.enabled).length;
+    // const failedCount = tasks.filter(t => t.lastStatus === "failure").length;
+    // const successCount = tasks.filter(t => t.lastStatus === "success").length;
 
     const columns = [
         {
