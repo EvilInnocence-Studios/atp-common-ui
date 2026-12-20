@@ -5,7 +5,6 @@ import {
 } from "@common-shared/scheduledTask/types";
 import {
     faArrowsRotate,
-    faCalendarCheck,
     faCircleCheck,
     faCircleExclamation,
     faCircleXmark,
@@ -20,15 +19,12 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     Button,
-    Card,
-    Col,
     Drawer,
     Form,
     Input,
     InputNumber,
     Modal,
     Radio,
-    Row,
     Select,
     Space,
     Switch,
@@ -372,12 +368,8 @@ export const ScheduledTaskManagerComponent: React.FC<ScheduledTaskManagerProps> 
             <div className={classes.header}>
                 <div className={classes.titleSection}>
                     <h1>
-                        <FontAwesomeIcon icon={faCalendarCheck} />
                         Scheduled Tasks
                     </h1>
-                    <p className={classes.subtitle}>
-                        Tasks periodically evaluated and triggered by AWS EventBridge Scheduler
-                    </p>
                 </div>
                 <div className={classes.actions}>
                     <Button
@@ -406,50 +398,14 @@ export const ScheduledTaskManagerComponent: React.FC<ScheduledTaskManagerProps> 
                 </div>
             </div>
 
-            {/* KPI Cards */}
-            <Row gutter={16} className={classes.kpiRow}>
-                <Col xs={12} sm={6}>
-                    <Card size="small" className={classes.kpiCard}>
-                        <Text type="secondary">Total Tasks</Text>
-                        <div className={classes.kpiValue}>{totalCount}</div>
-                    </Card>
-                </Col>
-                <Col xs={12} sm={6}>
-                    <Card size="small" className={classes.kpiCard}>
-                        <Text type="secondary">Active (Enabled)</Text>
-                        <div className={classes.kpiValue} style={{ color: "#1890ff" }}>
-                            {enabledCount}
-                        </div>
-                    </Card>
-                </Col>
-                <Col xs={12} sm={6}>
-                    <Card size="small" className={classes.kpiCard}>
-                        <Text type="secondary">Passing Runs</Text>
-                        <div className={classes.kpiValue} style={{ color: "#52c41a" }}>
-                            {successCount}
-                        </div>
-                    </Card>
-                </Col>
-                <Col xs={12} sm={6}>
-                    <Card size="small" className={classes.kpiCard}>
-                        <Text type="secondary">Failed Status</Text>
-                        <div className={classes.kpiValue} style={{ color: failedCount > 0 ? "#ff4d4f" : "#8c8c8c" }}>
-                            {failedCount}
-                        </div>
-                    </Card>
-                </Col>
-            </Row>
-
             {/* Main Tasks Table */}
-            <Card>
-                <Table
-                    rowKey="id"
-                    columns={columns}
-                    dataSource={tasks}
-                    loading={isLoading}
-                    pagination={false}
-                />
-            </Card>
+            <Table
+                rowKey="id"
+                columns={columns}
+                dataSource={tasks}
+                loading={isLoading}
+                pagination={false}
+            />
 
             {/* Configure Task Modal */}
             <Modal
